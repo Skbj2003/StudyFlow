@@ -194,7 +194,9 @@ async function main() {
   console.log('integration: all assertions passed');
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+main()
+  .then(() => process.exit(0)) // BroadcastChannel from the desktop sync service keeps the loop alive
+  .catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
